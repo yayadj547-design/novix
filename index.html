@@ -4,168 +4,397 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NØVIX — Boutique</title>
+<title>NØVIX — Boutique officielle</title>
+<meta name="description" content="NØVIX : produits numériques et services Discord pour développer tes projets.">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#080811;color:#f7f5ff;font-family:Arial,sans-serif}
-header{position:sticky;top:0;background:#0d0b19ee;padding:18px 5%;border-bottom:1px solid #392957;display:flex;justify-content:space-between;align-items:center;z-index:5}
-.logo{font-size:27px;font-weight:900;letter-spacing:4px}
-.logo span{color:#a879ff}
-nav{display:flex;gap:20px;flex-wrap:wrap}
+body{
+  margin:0;
+  background:#080811;
+  color:#f7f5ff;
+  font-family:Arial,sans-serif;
+}
 a{color:inherit;text-decoration:none}
-nav a:hover{color:#a879ff}
-.hero{text-align:center;padding:100px 20px;background:radial-gradient(ellipse,#512b874a,transparent 65%)}
+header{
+  position:sticky;top:0;z-index:5;
+  background:#0d0b19ee;
+  padding:18px 5%;
+  border-bottom:1px solid #392957;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;
+  backdrop-filter:blur(12px);
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:4px}
+.logo span,.purple{color:#ae83ff}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a:hover{color:#ae83ff}
+.hero{
+  text-align:center;
+  padding:110px 20px;
+  background:radial-gradient(ellipse,#512b874a,transparent 65%);
+}
 .hero h1{font-size:clamp(45px,8vw,85px);margin:15px}
-.purple{color:#ae83ff}
-.hero p{color:#b8b2ca;font-size:18px}
-.btn{display:inline-block;background:linear-gradient(100deg,#7544d5,#a879ff);padding:13px 20px;border-radius:9px;font-weight:bold;margin:10px 5px}
+.hero p{color:#b8b2ca;font-size:18px;line-height:1.6}
+.btn{
+  display:inline-block;
+  background:linear-gradient(100deg,#7544d5,#a879ff);
+  padding:13px 20px;border-radius:9px;
+  font-weight:bold;margin:8px 5px;
+  border:0;cursor:pointer;color:white;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.btn.secondary{background:#29213c;border:1px solid #62458d}
 section{padding:65px 6%}
 h2{font-size:36px}
-.subtitle{color:#aaa4bd}
+.subtitle{color:#aaa4bd;line-height:1.6}
 .category{margin-top:45px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:linear-gradient(145deg,#1d1930,#11101d);border:1px solid #393052;border-radius:16px;overflow:hidden;transition:.2s}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+.card{
+  background:linear-gradient(145deg,#1d1930,#11101d);
+  border:1px solid #393052;
+  border-radius:16px;
+  overflow:hidden;
+  transition:.2s;
+}
 .card:hover{transform:translateY(-5px);border-color:#a879ff}
-.art{height:140px;display:grid;place-items:center;background:radial-gradient(circle,#8153d566,transparent 65%),#19152b;font-size:55px}
+.art{
+  height:155px;
+  display:grid;place-items:center;
+  background:
+    radial-gradient(circle,#8153d566,transparent 65%),
+    linear-gradient(135deg,#211638,#131020);
+  font-size:65px;
+}
 .content{padding:20px}
-.content p{color:#aaa4bd;min-height:55px}
+.content h3{min-height:45px}
+.content p{color:#aaa4bd;min-height:65px;line-height:1.5}
 .price{font-size:22px;font-weight:bold;color:#c9aaff}
-button{background:#33244f;color:white;border:1px solid #7955ad;padding:10px 14px;border-radius:8px;cursor:pointer}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.panel{background:#171426;border:1px solid #44345f;border-radius:16px;padding:28px}
-footer{padding:35px;text-align:center;background:#05050b;color:#aaa4bd;border-top:1px solid #302444}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:20px}
+button{
+  background:#33244f;color:white;
+  border:1px solid #7955ad;
+  padding:10px 14px;border-radius:8px;
+  cursor:pointer;
+}
+button:hover{background:#6842a1}
+.row{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;flex-wrap:wrap;
+}
+.panel{
+  background:#171426;
+  border:1px solid #44345f;
+  border-radius:16px;padding:28px;
+}
+footer{
+  padding:35px;text-align:center;
+  background:#05050b;color:#aaa4bd;
+  border-top:1px solid #302444;
+}
+.modal{
+  display:none;position:fixed;inset:0;
+  background:#000c;z-index:10;
+  align-items:center;justify-content:center;
+  padding:20px;
+}
 .modal.open{display:flex}
-.modalbox{background:#19162a;border:1px solid #8e62d1;border-radius:16px;padding:28px;max-width:430px;width:100%;position:relative}
-.modalbox p{color:#b9b1cc}
-.close{position:absolute;right:12px;top:8px;font-size:25px}
-@media(max-width:600px){header{flex-direction:column;gap:12px}nav{justify-content:center}.hero{padding:65px 15px}}
+.modalbox{
+  background:#19162a;
+  border:1px solid #8e62d1;
+  border-radius:16px;padding:28px;
+  max-width:450px;width:100%;
+  position:relative;
+  max-height:90vh;overflow-y:auto;
+}
+.modalbox p{color:#b9b1cc;line-height:1.6}
+.close{
+  position:absolute;right:12px;top:8px;
+  font-size:25px;background:transparent;
+  border:0;
+}
+.payment-note{
+  font-size:12px;color:#aaa4bd;
+  margin-top:15px;
+}
+@media(max-width:600px){
+  header{flex-direction:column;gap:12px}
+  nav{justify-content:center;gap:12px}
+  .hero{padding:65px 15px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">N<span>Ø</span>VIX</div>
-<nav>
-<a href="#accueil">Accueil</a>
-<a href="#boutique">Boutique</a>
-<a href="#apropos">À propos</a>
-<a href="#communaute">Discord</a>
-<a href="#contact">Contact</a>
-</nav>
+  <div class="logo">N<span>Ø</span>VIX</div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#boutique">Boutique</a>
+    <a href="#apropos">À propos</a>
+    <a href="#communaute">Discord</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <main>
+
 <section class="hero" id="accueil">
-<p class="purple">WELCOME TO NØVIX</p>
-<h1>Crée. Organise.<br><span class="purple">Développe.</span></h1>
-<p>Des produits numériques et des services Discord pour faire grandir tes projets.</p>
-<a class="btn" href="#boutique">Découvrir la boutique →</a>
-<a class="btn" href="https://discord.gg/f54Haht8A">Notre Discord ↗</a>
+  <p class="purple">WELCOME TO NØVIX</p>
+  <h1>Crée. Organise.<br><span class="purple">Développe.</span></h1>
+  <p>Des produits numériques et des services Discord<br>
+  pour faire grandir tes projets.</p>
+  <a class="btn" href="#boutique">Découvrir la boutique →</a>
+  <a class="btn secondary" href="https://discord.gg/f54Haht8A" target="_blank" rel="noopener">Notre Discord ↗</a>
 </section>
 
 <section id="boutique">
-<p class="purple">NØVIX STORE</p>
-<h2>Notre boutique</h2>
-<p class="subtitle">Découvre nos produits et prestations.</p>
+  <p class="purple">NØVIX STORE</p>
+  <h2>Notre boutique</h2>
+  <p class="subtitle">Choisis une offre et découvre ses détails.</p>
 
-<h3 class="category">Produits numériques</h3>
-<div class="products" id="digital"></div>
+  <h3 class="category">📦 Produits numériques</h3>
+  <div class="products" id="digital"></div>
 
-<h3 class="category">Prestations Discord à l'unité</h3>
-<div class="products" id="services"></div>
+  <h3 class="category">🛠️ Prestations Discord à l'unité</h3>
+  <div class="products" id="services"></div>
 
-<h3 class="category">Packs Discord</h3>
-<div class="products" id="packs"></div>
+  <h3 class="category">👑 Packs Discord</h3>
+  <div class="products" id="packs"></div>
 </section>
 
 <section id="apropos">
-<div class="panel">
-<p class="purple">À PROPOS</p>
-<h2>Bienvenue chez NØVIX.</h2>
-<p class="subtitle">NØVIX propose des produits numériques et des services de configuration Discord pour les créateurs et les communautés.</p>
-</div>
+  <div class="panel">
+    <p class="purple">À PROPOS</p>
+    <h2>Bienvenue chez NØVIX.</h2>
+    <p class="subtitle">
+      NØVIX propose des produits numériques et des services
+      de configuration Discord pour les créateurs et les communautés.
+      Notre objectif : t'aider à développer tes projets.
+    </p>
+  </div>
 </section>
 
 <section id="communaute">
-<div class="panel">
-<h2>Rejoins notre communauté</h2>
-<p class="subtitle">Retrouve les nouveautés et échange avec nous.</p>
-<a class="btn" href="https://discord.gg/f54Haht8A" target="_blank">Rejoindre Discord ↗</a>
-<a class="btn" href="https://www.tiktok.com/@novix_shop" target="_blank">TikTok ↗</a>
-</div>
+  <div class="panel">
+    <p class="purple">NOTRE COMMUNAUTÉ</p>
+    <h2>Rejoins NØVIX</h2>
+    <p class="subtitle">
+      Retrouve nos nouveautés, pose tes questions
+      et échange avec notre communauté.
+    </p>
+    <a class="btn" href="https://discord.gg/f54Haht8A" target="_blank" rel="noopener">Rejoindre Discord ↗</a>
+    <a class="btn secondary" href="https://www.tiktok.com/@novix_shop" target="_blank" rel="noopener">Notre TikTok ↗</a>
+  </div>
 </section>
 
 <section id="contact">
-<div class="panel">
-<h2>Nous contacter</h2>
-<p>E-mail : <a class="purple" href="mailto:djyaya278@gmail.com">djyaya278@gmail.com</a></p>
-<p>Discord : <a class="purple" href="https://discord.gg/f54Haht8A">NØVIX</a></p>
-</div>
+  <div class="panel">
+    <p class="purple">CONTACT</p>
+    <h2>Une question ?</h2>
+    <p class="subtitle">Contacte-nous pour toute question concernant une commande.</p>
+    <p>E-mail : <a class="purple" href="mailto:djyaya278@gmail.com">djyaya278@gmail.com</a></p>
+    <p>Discord : <a class="purple" href="https://discord.gg/f54Haht8A">NØVIX</a></p>
+  </div>
 </section>
+
 </main>
 
-<footer>© <span id="year"></span> NØVIX — CREATE • PLAN • GROW</footer>
+<footer>
+  © <span id="year"></span> NØVIX — CREATE • PLAN • GROW
+</footer>
 
 <div class="modal" id="modal">
-<div class="modalbox">
-<button class="close" onclick="closeModal()">×</button>
-<p class="purple">DÉTAIL DE L'OFFRE</p>
-<h2 id="modalTitle"></h2>
-<p id="modalDesc"></p>
-<h3 class="purple" id="modalPrice"></h3>
-<p>Pour commander, contacte NØVIX par e-mail ou sur Discord. Le paiement en ligne n'est pas activé sur cette version.</p>
-<a class="btn" id="contactLink" href="mailto:djyaya278@gmail.com">Contacter NØVIX ↗</a>
-</div>
+  <div class="modalbox">
+    <button class="close" onclick="closeModal()" aria-label="Fermer">×</button>
+    <p class="purple">DÉTAIL DE L'OFFRE</p>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc"></p>
+    <h3 class="purple" id="modalPrice"></h3>
+
+    <a class="btn" id="paymentLink" href="#" target="_blank" rel="noopener">
+      💳 Payer avec PayPal
+    </a>
+
+    <a class="btn secondary" id="contactLink" href="mailto:djyaya278@gmail.com">
+      ✉️ Contacter NØVIX
+    </a>
+
+    <p class="payment-note">
+      Après le paiement, contacte NØVIX en indiquant le nom de ton offre
+      afin que ta commande puisse être vérifiée.
+    </p>
+  </div>
 </div>
 
 <script>
-const catalog={
-digital:[
-{name:"Creator Planner",price:"5,90 €",icon:"🗓️",desc:"Organisation de contenu, calendrier et idées de vidéos."},
-{name:"Discord Starter Pack",price:"7,90 €",icon:"💬",desc:"Ressources pour organiser ton serveur Discord."},
-{name:"Productivity Planner",price:"4,90 €",icon:"📈",desc:"Planning, objectifs et suivi des tâches."},
-{name:"Social Media Pack",price:"9,90 €",icon:"🎨",desc:"Modèles pour tes publications sur les réseaux sociaux."}
-],
-services:[
-{name:"Création d'une annonce",price:"2 €",icon:"📢",desc:"Création d'une annonce claire et soignée."},
-{name:"Mise en place d'un système de partenariat",price:"3 €",icon:"🤝",desc:"Mise en place d'un espace de partenariat avec salons adaptés."},
-{name:"Organisation d'un événement",price:"5 €",icon:"🎉",desc:"Préparation et organisation d'un événement communautaire."},
-{name:"Configuration d'un système de recrutement",price:"4 €",icon:"📋",desc:"Configuration d'un système de candidatures pour ton équipe."},
-{name:"Mise en place d'un système de niveaux",price:"4 €",icon:"🏆",desc:"Système de niveaux pour valoriser l'activité des membres."}
-],
-packs:[
-{name:"Bot de bienvenue — PACK PRO",price:"15 €",icon:"✨",desc:"Serveur personnalisé • Salons et rôles • Bots configurés • Système de tickets."},
-{name:"Bot de bienvenue — PACK ULTIMATE",price:"25 €",icon:"👑",desc:"Serveur complet • Design personnalisé • Bots configurés • Modération • Tickets • Assistance à la configuration."}
-]
+const PAYPAL_NAME = "YasousMinier";
+const CONTACT_EMAIL = "djyaya278@gmail.com";
+
+const catalog = {
+  digital: [
+    {
+      name:"Creator Planner",
+      price:"5,90 €",
+      icon:"🗓️",
+      desc:"Organisation de contenu, calendrier et idées de vidéos."
+    },
+    {
+      name:"Discord Starter Pack",
+      price:"7,90 €",
+      icon:"💬",
+      desc:"Ressources pour organiser ton serveur Discord."
+    },
+    {
+      name:"Productivity Planner",
+      price:"4,90 €",
+      icon:"📈",
+      desc:"Planning, objectifs et suivi des tâches."
+    },
+    {
+      name:"Social Media Pack",
+      price:"9,90 €",
+      icon:"🎨",
+      desc:"Modèles pour tes publications sur les réseaux sociaux."
+    }
+  ],
+
+  services: [
+    {
+      name:"Création d'une annonce",
+      price:"2 €",
+      icon:"📢",
+      desc:"Création d'une annonce claire et soignée."
+    },
+    {
+      name:"Système de partenariat",
+      price:"3 €",
+      icon:"🤝",
+      desc:"Mise en place d'un espace de partenariat avec salons adaptés."
+    },
+    {
+      name:"Organisation d'un événement",
+      price:"5 €",
+      icon:"🎉",
+      desc:"Préparation et organisation d'un événement communautaire."
+    },
+    {
+      name:"Système de recrutement",
+      price:"4 €",
+      icon:"📋",
+      desc:"Configuration d'un système de candidatures pour ton équipe."
+    },
+    {
+      name:"Système de niveaux",
+      price:"4 €",
+      icon:"🏆",
+      desc:"Système de niveaux pour valoriser l'activité des membres."
+    }
+  ],
+
+  packs: [
+    {
+      name:"Bot de bienvenue — PACK PRO",
+      price:"15 €",
+      icon:"✨",
+      desc:"Serveur personnalisé • Salons et rôles • Bots configurés • Système de tickets."
+    },
+    {
+      name:"Bot de bienvenue — PACK ULTIMATE",
+      price:"25 €",
+      icon:"👑",
+      desc:"Serveur complet • Design personnalisé • Bots configurés • Modération • Tickets • Assistance à la configuration."
+    }
+  ]
 };
 
-function render(id,items){
-const root=document.getElementById(id);
-items.forEach(item=>{
-const card=document.createElement("article");
-card.className="card";
-card.innerHTML=`<div class="art">${item.icon}</div><div class="content"><h3></h3><p></p><div class="row"><span class="price"></span><button>Voir l'offre ↗</button></div></div>`;
-card.querySelector("h3").textContent=item.name;
-card.querySelector(".content p").textContent=item.desc;
-card.querySelector(".price").textContent=item.price;
-card.querySelector("button").onclick=()=>openModal(item);
-root.appendChild(card);
-});
+function render(id, items) {
+  const root = document.getElementById(id);
+  root.innerHTML = "";
+
+  items.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const art = document.createElement("div");
+    art.className = "art";
+    art.textContent = item.icon;
+
+    const content = document.createElement("div");
+    content.className = "content";
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const description = document.createElement("p");
+    description.textContent = item.desc;
+
+    const row = document.createElement("div");
+    row.className = "row";
+
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = item.price;
+
+    const button = document.createElement("button");
+    button.textContent = "Voir l'offre ↗";
+    button.addEventListener("click", () => openModal(item));
+
+    row.append(price, button);
+    content.append(title, description, row);
+    card.append(art, content);
+    root.appendChild(card);
+  });
 }
 
-function openModal(item){
-document.getElementById("modalTitle").textContent=item.name;
-document.getElementById("modalDesc").textContent=item.desc;
-document.getElementById("modalPrice").textContent=item.price;
-document.getElementById("contactLink").href="mailto:djyaya278@gmail.com?subject="+encodeURIComponent("Demande : "+item.name);
-document.getElementById("modal").classList.add("open");
+function openModal(item) {
+  document.getElementById("modalTitle").textContent = item.name;
+  document.getElementById("modalDesc").textContent = item.desc;
+  document.getElementById("modalPrice").textContent = item.price;
+
+  const amountText = item.price.replace(",", ".");
+  const match = amountText.match(/[0-9]+(?:\.[0-9]+)?/);
+
+  if (!match) {
+    alert("Impossible de lire le prix de cette offre.");
+    return;
+  }
+
+  const amount = match[0];
+
+  document.getElementById("paymentLink").href =
+    "https://paypal.me/" + PAYPAL_NAME + "/" + amount + "EUR";
+
+  document.getElementById("contactLink").href =
+    "mailto:" + CONTACT_EMAIL +
+    "?subject=" + encodeURIComponent("Commande : " + item.name);
+
+  document.getElementById("modal").classList.add("open");
 }
-function closeModal(){document.getElementById("modal").classList.remove("open")}
-document.getElementById("year").textContent=new Date().getFullYear();
-render("digital",catalog.digital);
-render("services",catalog.services);
-render("packs",catalog.packs);
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("open");
+}
+
+document.getElementById("modal").addEventListener("click", function(event) {
+  if (event.target === this) closeModal();
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeModal();
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+render("digital", catalog.digital);
+render("services", catalog.services);
+render("packs", catalog.packs);
 </script>
+
 </body>
 </html>
