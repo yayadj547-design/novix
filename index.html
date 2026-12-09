@@ -3,576 +3,169 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070a12">
-<title>NØVIX — CREATE • PLAN • GROW</title>
-<meta name="description" content="NØVIX : des produits numériques pour créer, planifier et développer tes projets.">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NØVIX — Boutique</title>
 <style>
-:root {
-  --bg:#070a12;
-  --panel:#10192b;
-  --blue:#278cff;
-  --white:#f4f7ff;
-  --muted:#9aa8bd;
-}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial, sans-serif;
-  line-height:1.6;
-}
-a{text-decoration:none;color:inherit}
-.container{width:min(1150px,90%);margin:auto}
-header{
-  position:sticky;top:0;z-index:10;
-  background:rgba(7,10,18,.94);
-  border-bottom:1px solid #1b2a40;
-  backdrop-filter:blur(15px);
-}
-nav{
-  min-height:75px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080811;color:#f7f5ff;font-family:Arial,sans-serif}
+header{position:sticky;top:0;background:#0d0b19ee;padding:18px 5%;border-bottom:1px solid #392957;display:flex;justify-content:space-between;align-items:center;z-index:5}
 .logo{font-size:27px;font-weight:900;letter-spacing:4px}
-.logo span{color:var(--blue)}
-.logo small{display:block;font-size:9px;letter-spacing:3px;color:#8292a9}
-.navlinks{display:flex;gap:25px;align-items:center}
-.navlinks a{color:#bdc9d9;font-size:14px}
-.navlinks a:hover{color:#58adff}
-.btn{
-  display:inline-block;
-  padding:13px 20px;
-  border-radius:8px;
-  font-weight:bold;
-  transition:.2s;
-  cursor:pointer;
-}
-.btn:hover{transform:translateY(-3px)}
-.primary{
-  background:linear-gradient(110deg,#1675e8,#299cff);
-  color:white;
-  box-shadow:0 8px 25px #1675e833;
-}
-.secondary{border:1px solid #344d6b;color:white}
-.hero{
-  min-height:620px;
-  display:flex;
-  align-items:center;
-  background:
-    radial-gradient(ellipse at 80% 20%,#1265c333,transparent 40%),
-    radial-gradient(ellipse at 10% 80%,#1265c322,transparent 40%);
-}
-.hero-content{max-width:720px;padding:90px 0}
-.eyebrow{
-  color:#65b5ff;
-  letter-spacing:4px;
-  font-size:12px;
-  font-weight:bold;
-}
-h1{
-  font-size:clamp(55px,9vw,100px);
-  line-height:.98;
-  letter-spacing:-5px;
-  margin:25px 0;
-}
-.blue{color:#58adff}
-.hero p{font-size:18px;color:var(--muted);max-width:600px}
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
-section{padding:90px 0}
-.section-title{font-size:clamp(35px,5vw,55px);line-height:1.1;margin:15px 0}
-.section-desc{color:var(--muted);max-width:600px}
-.products{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:18px;
-  margin-top:40px;
-}
-.card{
-  background:linear-gradient(145deg,#111e32,#0b111e);
-  border:1px solid #253750;
-  border-radius:14px;
-  overflow:hidden;
-  transition:.25s;
-}
-.card:hover{
-  transform:translateY(-7px);
-  border-color:#278cff;
-  box-shadow:0 0 30px #278cff22;
-}
-.product-image{
-  height:155px;
-  display:grid;
-  place-items:center;
-  font-size:55px;
-  color:#65b5ff;
-  background:radial-gradient(circle,#17477c66,transparent 70%),#101c30;
-}
-.card-content{padding:20px}
-.card h3{margin:0 0 10px}
-.card p{color:var(--muted);font-size:14px;min-height:70px}
-.price{font-size:20px;font-weight:bold}
-.card-bottom{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-}
-.details{
-  background:#162b46;
-  border:1px solid #315d8c;
-  color:#8dc5ff;
-  padding:9px 11px;
-  border-radius:7px;
-  cursor:pointer;
-}
-.band{
-  background:linear-gradient(90deg,#0d1b2d,#080e19);
-  border-top:1px solid #1b2a40;
-  border-bottom:1px solid #1b2a40;
-}
-.two-columns{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:55px;
-  align-items:center;
-}
-.info-panel{
-  padding:35px;
-  background:#101a2b;
-  border:1px solid #284361;
-  border-radius:15px;
-}
-.info-panel .symbol{font-size:65px;color:#4da7ff;font-weight:900}
-.info-panel p,.text-muted{color:var(--muted)}
-.features{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-  margin-top:25px;
-  color:#d5e2f4;
-}
-.community-box{
-  padding:35px;
-  border-radius:16px;
-  background:radial-gradient(circle at 90% 10%,#1675e833,transparent 45%),#101a2b;
-  border:1px solid #31517a;
-}
-.discord-icon{
-  width:60px;height:60px;
-  display:grid;place-items:center;
-  border-radius:15px;
-  background:#5865f2;
-  font-size:25px;font-weight:bold;
-}
-.community-box h3{font-size:26px}
-.community-box p{color:var(--muted)}
-.community-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.contact-box{
-  background:#101a2b;
-  border:1px solid #253750;
-  padding:28px;
-  border-radius:14px;
-}
-.contact-item{padding:15px 0;border-bottom:1px solid #253750}
-.contact-item:last-child{border:0}
-.contact-item small{display:block;color:#8292a9;margin-bottom:5px}
-.contact-item a{color:#8dc5ff;overflow-wrap:anywhere}
-footer{
-  background:#05080e;
-  border-top:1px solid #1b2a40;
-  padding:35px 0;
-}
-.footer-top{
-  display:flex;
-  justify-content:space-between;
-  gap:25px;
-  flex-wrap:wrap;
-}
-.footer-links{display:flex;gap:18px;flex-wrap:wrap}
-.footer-links a{color:#9aa8bd;font-size:13px}
-.footer-bottom{
-  margin-top:25px;
-  padding-top:20px;
-  border-top:1px solid #1b2a40;
-  color:#718198;
-  font-size:12px;
-}
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:30;
-  background:#000b;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
+.logo span{color:#a879ff}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+a{color:inherit;text-decoration:none}
+nav a:hover{color:#a879ff}
+.hero{text-align:center;padding:100px 20px;background:radial-gradient(ellipse,#512b874a,transparent 65%)}
+.hero h1{font-size:clamp(45px,8vw,85px);margin:15px}
+.purple{color:#ae83ff}
+.hero p{color:#b8b2ca;font-size:18px}
+.btn{display:inline-block;background:linear-gradient(100deg,#7544d5,#a879ff);padding:13px 20px;border-radius:9px;font-weight:bold;margin:10px 5px}
+section{padding:65px 6%}
+h2{font-size:36px}
+.subtitle{color:#aaa4bd}
+.category{margin-top:45px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:linear-gradient(145deg,#1d1930,#11101d);border:1px solid #393052;border-radius:16px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#a879ff}
+.art{height:140px;display:grid;place-items:center;background:radial-gradient(circle,#8153d566,transparent 65%),#19152b;font-size:55px}
+.content{padding:20px}
+.content p{color:#aaa4bd;min-height:55px}
+.price{font-size:22px;font-weight:bold;color:#c9aaff}
+button{background:#33244f;color:white;border:1px solid #7955ad;padding:10px 14px;border-radius:8px;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel{background:#171426;border:1px solid #44345f;border-radius:16px;padding:28px}
+footer{padding:35px;text-align:center;background:#05050b;color:#aaa4bd;border-top:1px solid #302444}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:20px}
 .modal.open{display:flex}
-.modal-content{
-  width:min(450px,100%);
-  padding:30px;
-  border:1px solid #315d8c;
-  border-radius:15px;
-  background:#101a2b;
-  position:relative;
-}
-.modal-content p{color:var(--muted)}
-.close{
-  position:absolute;right:15px;top:10px;
-  background:none;border:0;color:white;
-  font-size:25px;cursor:pointer;
-}
-.modal-price{color:#65b5ff;font-size:22px;font-weight:bold}
-.menu-button{
-  display:none;
-  color:white;background:#101a2b;
-  border:1px solid #315d8c;
-  border-radius:7px;padding:9px 12px;
-  font-size:19px;
-}
-@media(max-width:900px){
-  .products{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:650px){
-  nav{flex-wrap:wrap;padding:12px 0}
-  .menu-button{display:block}
-  .navlinks{
-    display:none;width:100%;
-    flex-direction:column;align-items:flex-start;
-    padding:15px 0;
-  }
-  .navlinks.open{display:flex}
-  .hero{min-height:500px}
-  .hero-content{padding:70px 0}
-  h1{letter-spacing:-3px}
-  section{padding:65px 0}
-  .two-columns{grid-template-columns:1fr;gap:30px}
-  .products{grid-template-columns:1fr}
-  .features{grid-template-columns:1fr}
-  .card p{min-height:0}
-  .footer-top{flex-direction:column}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none!important}
-}
+.modalbox{background:#19162a;border:1px solid #8e62d1;border-radius:16px;padding:28px;max-width:430px;width:100%;position:relative}
+.modalbox p{color:#b9b1cc}
+.close{position:absolute;right:12px;top:8px;font-size:25px}
+@media(max-width:600px){header{flex-direction:column;gap:12px}nav{justify-content:center}.hero{padding:65px 15px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="container">
+<div class="logo">N<span>Ø</span>VIX</div>
 <nav>
-  <a href="#accueil" class="logo">N<span>Ø</span>VIX
-    <small>CREATE • PLAN • GROW</small>
-  </a>
-
-  <button class="menu-button" id="menuButton" aria-label="Ouvrir le menu">☰</button>
-
-  <div class="navlinks" id="navlinks">
-    <a href="#accueil">Accueil</a>
-    <a href="#boutique">Boutique</a>
-    <a href="#apropos">À propos</a>
-    <a href="#communaute">Communauté</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <a href="#boutique" class="btn primary">Notre boutique ↗</a>
+<a href="#accueil">Accueil</a>
+<a href="#boutique">Boutique</a>
+<a href="#apropos">À propos</a>
+<a href="#communaute">Discord</a>
+<a href="#contact">Contact</a>
 </nav>
-</div>
 </header>
 
 <main>
-
 <section class="hero" id="accueil">
-<div class="container">
-<div class="hero-content">
-  <span class="eyebrow">WELCOME TO NØVIX</span>
-  <h1>Donne vie à<br>tes <span class="blue">idées.</span></h1>
-  <p>
-    NØVIX imagine des outils numériques simples et accessibles
-    pour t'aider à organiser tes projets, libérer ta créativité
-    et passer à l'action.
-  </p>
-  <div class="actions">
-    <a href="#boutique" class="btn primary">Découvrir nos produits →</a>
-    <a href="#communaute" class="btn secondary">Rejoindre notre communauté</a>
-  </div>
-</div>
-</div>
+<p class="purple">WELCOME TO NØVIX</p>
+<h1>Crée. Organise.<br><span class="purple">Développe.</span></h1>
+<p>Des produits numériques et des services Discord pour faire grandir tes projets.</p>
+<a class="btn" href="#boutique">Découvrir la boutique →</a>
+<a class="btn" href="https://discord.gg/f54Haht8A">Notre Discord ↗</a>
 </section>
 
 <section id="boutique">
-<div class="container">
-  <span class="eyebrow">NØVIX STORE</span>
-  <h2 class="section-title">Nos produits numériques.</h2>
-  <p class="section-desc">
-    Des ressources pratiques pour organiser tes idées et
-    développer tes projets.
-  </p>
+<p class="purple">NØVIX STORE</p>
+<h2>Notre boutique</h2>
+<p class="subtitle">Découvre nos produits et prestations.</p>
 
-  <div class="products" id="products"></div>
-</div>
+<h3 class="category">Produits numériques</h3>
+<div class="products" id="digital"></div>
+
+<h3 class="category">Prestations Discord à l'unité</h3>
+<div class="products" id="services"></div>
+
+<h3 class="category">Packs Discord</h3>
+<div class="products" id="packs"></div>
 </section>
 
-<section class="band" id="apropos">
-<div class="container two-columns">
-  <div class="info-panel">
-    <div class="symbol">NØ.</div>
-    <h3>CREATE • PLAN • GROW</h3>
-    <p>
-      Transformer les bonnes idées en projets mieux structurés,
-      grâce à des outils simples et accessibles.
-    </p>
-  </div>
-
-  <div>
-    <span class="eyebrow">À PROPOS</span>
-    <h2 class="section-title">Moins de désordre.<br>Plus de possibilités.</h2>
-    <p class="text-muted">
-      NØVIX est une marque dédiée aux produits numériques.
-      Nous créons des ressources pensées pour accompagner
-      les créateurs, les communautés et tous ceux qui veulent
-      mieux organiser leurs projets.
-    </p>
-    <div class="features">
-      <div>✓ Simples à utiliser</div>
-      <div>✓ Pensés pour les créateurs</div>
-      <div>✓ Pratiques au quotidien</div>
-      <div>✓ Accessibles à tous</div>
-    </div>
-  </div>
+<section id="apropos">
+<div class="panel">
+<p class="purple">À PROPOS</p>
+<h2>Bienvenue chez NØVIX.</h2>
+<p class="subtitle">NØVIX propose des produits numériques et des services de configuration Discord pour les créateurs et les communautés.</p>
 </div>
 </section>
 
 <section id="communaute">
-<div class="container two-columns">
-  <div>
-    <span class="eyebrow">NØVIX COMMUNITY</span>
-    <h2 class="section-title">Construisons la suite ensemble.</h2>
-    <p class="text-muted">
-      Rejoins l'univers NØVIX pour suivre les nouveautés,
-      échanger autour de tes projets et retrouver la communauté.
-    </p>
-  </div>
-
-  <div class="community-box">
-    <div class="discord-icon">N</div>
-    <h3>Bienvenue chez NØVIX.</h3>
-    <p>
-      Un espace pour partager tes idées, découvrir les actualités
-      et faire avancer tes projets avec d'autres créateurs.
-    </p>
-    <div class="community-actions">
-      <a class="btn primary"
-         href="https://discord.gg/f54Haht8A"
-         target="_blank" rel="noopener">
-         Rejoindre le Discord ↗
-      </a>
-
-      <a class="btn secondary"
-         href="https://www.tiktok.com/@novix_shop?is_from_webapp=1&sender_device"
-         target="_blank" rel="noopener">
-         Suivre sur TikTok ↗
-      </a>
-    </div>
-  </div>
+<div class="panel">
+<h2>Rejoins notre communauté</h2>
+<p class="subtitle">Retrouve les nouveautés et échange avec nous.</p>
+<a class="btn" href="https://discord.gg/f54Haht8A" target="_blank">Rejoindre Discord ↗</a>
+<a class="btn" href="https://www.tiktok.com/@novix_shop" target="_blank">TikTok ↗</a>
 </div>
 </section>
 
-<section class="band" id="contact">
-<div class="container two-columns">
-  <div>
-    <span class="eyebrow">CONTACT</span>
-    <h2 class="section-title">Une question ?<br>Parlons-en.</h2>
-    <p class="text-muted">
-      Une demande, une suggestion ou une idée de collaboration ?
-      Écris-nous !
-    </p>
-  </div>
-
-  <div class="contact-box">
-    <div class="contact-item">
-      <small>E-MAIL</small>
-      <a href="mailto:contact@novix.fr">contact@novix.fr</a>
-    </div>
-    <div class="contact-item">
-      <small>DISCORD</small>
-      <a href="https://discord.gg/f54Haht8A" target="_blank" rel="noopener">
-        Rejoindre NØVIX
-      </a>
-    </div>
-    <div class="contact-item">
-      <small>TIKTOK</small>
-      <a href="https://www.tiktok.com/@novix_shop?is_from_webapp=1&sender_device"
-         target="_blank" rel="noopener">
-        @novix_shop
-      </a>
-    </div>
-  </div>
+<section id="contact">
+<div class="panel">
+<h2>Nous contacter</h2>
+<p>E-mail : <a class="purple" href="mailto:djyaya278@gmail.com">djyaya278@gmail.com</a></p>
+<p>Discord : <a class="purple" href="https://discord.gg/f54Haht8A">NØVIX</a></p>
 </div>
 </section>
-
 </main>
 
-<footer>
-<div class="container">
-  <div class="footer-top">
-    <a href="#accueil" class="logo">N<span>Ø</span>VIX
-      <small>CREATE • PLAN • GROW</small>
-    </a>
-    <div class="footer-links">
-      <a href="#accueil">Accueil</a>
-      <a href="#boutique">Boutique</a>
-      <a href="#apropos">À propos</a>
-      <a href="#communaute">Communauté</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    © <span id="year"></span> NØVIX. Tous droits réservés.
-    <br><br>
-    Mentions légales et politique de confidentialité à compléter
-    avant la mise en vente.
-  </div>
-</div>
-</footer>
+<footer>© <span id="year"></span> NØVIX — CREATE • PLAN • GROW</footer>
 
 <div class="modal" id="modal">
-  <div class="modal-content">
-    <button class="close" id="closeModal" aria-label="Fermer">×</button>
-    <span class="eyebrow">DÉTAIL DU PRODUIT</span>
-    <h2 id="modalTitle"></h2>
-    <p id="modalDescription"></p>
-    <div class="modal-price" id="modalPrice"></div>
-    <p style="font-size:12px">
-      Les commandes et téléchargements ne sont pas encore configurés.
-    </p>
-  </div>
+<div class="modalbox">
+<button class="close" onclick="closeModal()">×</button>
+<p class="purple">DÉTAIL DE L'OFFRE</p>
+<h2 id="modalTitle"></h2>
+<p id="modalDesc"></p>
+<h3 class="purple" id="modalPrice"></h3>
+<p>Pour commander, contacte NØVIX par e-mail ou sur Discord. Le paiement en ligne n'est pas activé sur cette version.</p>
+<a class="btn" id="contactLink" href="mailto:djyaya278@gmail.com">Contacter NØVIX ↗</a>
+</div>
 </div>
 
 <script>
-// ======================================
-// CONFIGURATION DES PRODUITS NØVIX
-// MODIFIE LES PRIX ET DESCRIPTIONS ICI
-// ======================================
-
-const products = [
-  {
-    name:"Creator Planner",
-    price:"5,90 €",
-    icon:"✦",
-    description:"Organisation TikTok, calendrier, idées de vidéos et statistiques."
-  },
-  {
-    name:"Discord Starter Pack",
-    price:"7,90 €",
-    icon:"◈",
-    description:"Organisation de serveurs Discord, salons, rôles et règlements."
-  },
-  {
-    name:"Productivity Planner",
-    price:"4,90 €",
-    icon:"⌁",
-    description:"Planning hebdomadaire, objectifs et suivi des tâches."
-  },
-  {
-    name:"Social Media Pack",
-    price:"9,90 €",
-    icon:"▧",
-    description:"Modèles de publications, stories et visuels pour les réseaux sociaux."
-  }
-];
-
-// AFFICHAGE AUTOMATIQUE DES PRODUITS
-
-const productContainer=document.getElementById("products");
-
-products.forEach((product,index)=>{
-  const card=document.createElement("article");
-  card.className="card";
-
-  const image=document.createElement("div");
-  image.className="product-image";
-  image.textContent=product.icon;
-
-  const content=document.createElement("div");
-  content.className="card-content";
-
-  const title=document.createElement("h3");
-  title.textContent=product.name;
-
-  const description=document.createElement("p");
-  description.textContent=product.description;
-
-  const bottom=document.createElement("div");
-  bottom.className="card-bottom";
-
-  const price=document.createElement("span");
-  price.className="price";
-  price.textContent=product.price;
-
-  const button=document.createElement("button");
-  button.className="details";
-  button.textContent="Détails ↗";
-
-  button.addEventListener("click",()=>{
-    document.getElementById("modalTitle").textContent=product.name;
-    document.getElementById("modalDescription").textContent=product.description;
-    document.getElementById("modalPrice").textContent=product.price;
-    document.getElementById("modal").classList.add("open");
-  });
-
-  bottom.append(price,button);
-  content.append(title,description,bottom);
-  card.append(image,content);
-  productContainer.append(card);
-});
-
-// FERMETURE DE LA FENÊTRE PRODUIT
-
-const modal=document.getElementById("modal");
-
-document.getElementById("closeModal").onclick=()=>{
-  modal.classList.remove("open");
+const catalog={
+digital:[
+{name:"Creator Planner",price:"5,90 €",icon:"🗓️",desc:"Organisation de contenu, calendrier et idées de vidéos."},
+{name:"Discord Starter Pack",price:"7,90 €",icon:"💬",desc:"Ressources pour organiser ton serveur Discord."},
+{name:"Productivity Planner",price:"4,90 €",icon:"📈",desc:"Planning, objectifs et suivi des tâches."},
+{name:"Social Media Pack",price:"9,90 €",icon:"🎨",desc:"Modèles pour tes publications sur les réseaux sociaux."}
+],
+services:[
+{name:"Création d'une annonce",price:"2 €",icon:"📢",desc:"Création d'une annonce claire et soignée."},
+{name:"Mise en place d'un système de partenariat",price:"3 €",icon:"🤝",desc:"Mise en place d'un espace de partenariat avec salons adaptés."},
+{name:"Organisation d'un événement",price:"5 €",icon:"🎉",desc:"Préparation et organisation d'un événement communautaire."},
+{name:"Configuration d'un système de recrutement",price:"4 €",icon:"📋",desc:"Configuration d'un système de candidatures pour ton équipe."},
+{name:"Mise en place d'un système de niveaux",price:"4 €",icon:"🏆",desc:"Système de niveaux pour valoriser l'activité des membres."}
+],
+packs:[
+{name:"Bot de bienvenue — PACK PRO",price:"15 €",icon:"✨",desc:"Serveur personnalisé • Salons et rôles • Bots configurés • Système de tickets."},
+{name:"Bot de bienvenue — PACK ULTIMATE",price:"25 €",icon:"👑",desc:"Serveur complet • Design personnalisé • Bots configurés • Modération • Tickets • Assistance à la configuration."}
+]
 };
 
-modal.addEventListener("click",event=>{
-  if(event.target===modal)modal.classList.remove("open");
+function render(id,items){
+const root=document.getElementById(id);
+items.forEach(item=>{
+const card=document.createElement("article");
+card.className="card";
+card.innerHTML=`<div class="art">${item.icon}</div><div class="content"><h3></h3><p></p><div class="row"><span class="price"></span><button>Voir l'offre ↗</button></div></div>`;
+card.querySelector("h3").textContent=item.name;
+card.querySelector(".content p").textContent=item.desc;
+card.querySelector(".price").textContent=item.price;
+card.querySelector("button").onclick=()=>openModal(item);
+root.appendChild(card);
 });
+}
 
-document.addEventListener("keydown",event=>{
-  if(event.key==="Escape")modal.classList.remove("open");
-});
-
-// MENU MOBILE
-
-const menuButton=document.getElementById("menuButton");
-const navlinks=document.getElementById("navlinks");
-
-menuButton.addEventListener("click",()=>{
-  navlinks.classList.toggle("open");
-  menuButton.textContent=navlinks.classList.contains("open")?"×":"☰";
-});
-
-navlinks.querySelectorAll("a").forEach(link=>{
-  link.addEventListener("click",()=>{
-    navlinks.classList.remove("open");
-    menuButton.textContent="☰";
-  });
-});
-
-// ANNÉE AUTOMATIQUE
-
+function openModal(item){
+document.getElementById("modalTitle").textContent=item.name;
+document.getElementById("modalDesc").textContent=item.desc;
+document.getElementById("modalPrice").textContent=item.price;
+document.getElementById("contactLink").href="mailto:djyaya278@gmail.com?subject="+encodeURIComponent("Demande : "+item.name);
+document.getElementById("modal").classList.add("open");
+}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
 document.getElementById("year").textContent=new Date().getFullYear();
+render("digital",catalog.digital);
+render("services",catalog.services);
+render("packs",catalog.packs);
 </script>
-
 </body>
 </html>
